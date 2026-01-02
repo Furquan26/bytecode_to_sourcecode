@@ -1,0 +1,36 @@
+The Role of the JDK (Java Development Kit)
+The JDK is the only component involved at this stage. It contains the Java Compiler (javac).
+
+Input: You write a file named Main.java (Source Code). This is plain text that humans understand.
+
+The Process: You run the command javac Main.java.
+
+The Output: The compiler checks your syntax (grammar). If everything is correct, it translates your code into Bytecode, creating a file named Main.class.
+
+Specific Insight: Bytecode is not machine code. It is an intermediate language that is "neutral"—it doesn't care if your computer is a Mac, Windows, or Linux.
+
+🚀 Phase 2: Loading and Preparation (The Setup)
+Now that you have your .class file, you want to run it. This is where the JRE and JVM take over.
+
+The Role of the JRE (Java Runtime Environment)
+Think of the JRE as the "container" or "package" that holds everything needed to run the app.
+
+When you type java Main, the JRE provides the Standard Libraries (like Math, String, or Scanner) that your program needs to function.
+
+The JRE then initializes the JVM to start the actual work.
+
+⚙️ Phase 3: Execution (The Heart of the Process)
+This happens inside the JVM (Java Virtual Machine). The JVM follows a very specific three-step process:
+
+1. The Class Loader (JVM)
+The JVM loads your .class file into memory. It also loads any other library classes your program needs.
+
+2. The Bytecode Verifier (JVM)
+Before running the code, the JVM checks the Bytecode for security. It ensures the code doesn't violate access rights or attempt to break the computer’s memory. This is why Java is considered a "secure" language.
+
+3. The Execution Engine (JVM + JIT)
+This is where the Bytecode finally becomes "Machine Code" (1s and 0s) that your specific CPU can understand. It uses two tools:
+
+The Interpreter: It reads the Bytecode line-by-line and executes it immediately. This is fast to start but slower to run.
+
+The JIT (Just-In-Time) Compiler: As the program runs, the JIT identifies "hot spots" (code used frequently). It compiles these specific parts directly into Native Machine Code.
